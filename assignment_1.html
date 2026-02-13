@@ -162,13 +162,13 @@ Dinner, 1; Exercise, 2; Study, 3
         if (!taskText) return;
 
         const priority = parseInt(prioRaw) || 2;
-        const prio = Math.max(1, Math.min(3, priority)); // clamp 1–3
+        const prio = Math.max(1, Math.min(3, priority)); 
 
         const li = document.createElement('li');
         li.className = `task priority-${prio}`;
         li.innerHTML = `<span>${taskText}</span>`;
 
-        // Single click → toggle completed
+
         li.addEventListener('click', function(e) {
           if (e.detail === 1) {
             this.classList.toggle('completed');
@@ -176,7 +176,7 @@ Dinner, 1; Exercise, 2; Study, 3
           }
         });
 
-        // Double click → delete with confirmation
+      
         li.addEventListener('dblclick', function() {
           if (confirm(`Delete this task?\n\n"${taskText}"`)) {
             this.remove();
@@ -187,7 +187,7 @@ Dinner, 1; Exercise, 2; Study, 3
         list.appendChild(li);
       });
 
-      textarea.value = ''; // clear input after adding
+      textarea.value = ''; 
       updateToggleButton();
     }
 
@@ -198,10 +198,10 @@ Dinner, 1; Exercise, 2; Study, 3
       btnToggle.classList.toggle('showing', hideCompleted);
     }
 
-    // Add tasks
+
     btnAdd.addEventListener('click', addTasksFromInput);
 
-    // Press Enter (without Shift) to add
+ 
     textarea.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -209,14 +209,14 @@ Dinner, 1; Exercise, 2; Study, 3
       }
     });
 
-    // Toggle completed tasks visibility
+  
     btnToggle.addEventListener('click', () => {
       hideCompleted = !hideCompleted;
       list.classList.toggle('hide-completed', hideCompleted);
       updateToggleButton();
     });
 
-    // Load example on start
+  
     addTasksFromInput();
   </script>
 </body>
