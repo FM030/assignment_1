@@ -215,7 +215,29 @@ Dinner, 1; Exercise, 2; Study, 3
       list.classList.toggle('hide-completed', hideCompleted);
       updateToggleButton();
     });
+    
+ btnEmail.onclick = () => {
+      const tasks = Array.from(list.querySelectorAll('li'))
+        .map(li => {
+          const prio = li.className.match(/priority-(\d)/)?.[1] || '?';
+          const text = li.querySelector('span').textContent;
+          const status = li.classList.contains('completed') ? ' [COMPLETED]' : '';
+          return `${prio}. ${text}${status}`;
+        })
+        .join('%0D%0A');  // %0D%0A = line break in mailto
 
+      if (!tasks) {
+        alert("No tasks to email.");
+        return;
+      }
+
+      const subject = "My Task List";
+      const body = "Here are my current tasks:%0D%0A%0D%0A" + tasks;
+
+      const mailtoLink = `mailto:yourname@example.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+      window.location.href = mailtoLink;
+    };
   
     addTasksFromInput();
   </script>
